@@ -1,0 +1,26 @@
+name: App Store Region Scan
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Scan App Store metadata
+        run: python3 scripts/scan_appstore.py
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: appstore-region-report
+          path: report/appstore.json
+          retention-days: 30
